@@ -121,13 +121,4 @@ guardan solos en variables al crear cada registro.
 
 Códigos usados: `200`, `201`, `204`, `400`, `404`, `409`, `500`.
 
-## Despliegue en Render
 
-1. Subir este repositorio a GitHub.
-2. Render → **New → Web Service** → seleccionar el repo.
-3. Build command: `npm install && npm run build` · Start command: `npm start`
-4. Variables de entorno: `MONGO_URI` y `MONGO_DB_NAME=library`.
-5. En MongoDB Atlas → **Network Access**, permitir `0.0.0.0/0` para que Render pueda conectarse.
-
-> En el plan gratuito, Render apaga el servicio tras unos minutos sin uso; la primera
-> petición después de eso tarda alrededor de 1 minuto (*cold start*).
