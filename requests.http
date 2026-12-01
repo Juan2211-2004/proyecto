@@ -1,0 +1,153 @@
+### =========================================================
+### Pruebas de la API Biblioteca
+### Úsalo con la extensión "REST Client" de VS Code (botón "Send Request").
+### Cambia @baseUrl por tu URL de Render para probar en producción.
+### Después de crear un autor/libro/préstamo copia su _id en las variables.
+### =========================================================
+
+@baseUrl = http://localhost:3000/api/v1
+@authorId = PEGA_AQUI_EL_ID_DEL_AUTOR
+@bookId = PEGA_AQUI_EL_ID_DEL_LIBRO
+@loanId = PEGA_AQUI_EL_ID_DEL_PRESTAMO
+
+### Health check (servidor arriba)
+GET http://localhost:3000/health
+
+### ------------------------- AUTORES -------------------------
+
+### Crear autor (201)
+POST {{baseUrl}}/authors
+Content-Type: application/json
+
+{
+  "name": "Gabriel García Márquez",
+  "nationality": "Colombiana",
+  "birthYear": 1927
+}
+
+### Crear autor sin nombre (400)
+POST {{baseUrl}}/authors
+Content-Type: application/json
+
+{
+  "nationality": "Colombiana"
+}
+
+### Listar autores (200) - con paginación
+GET {{baseUrl}}/authors?page=1&limit=10
+
+### Consultar autor (200 / 404)
+GET {{baseUrl}}/authors/{{authorId}}
+
+### Libros de un autor (extra)
+GET {{baseUrl}}/authors/{{authorId}}/books
+
+### Actualizar autor (200)
+PUT {{baseUrl}}/authors/{{authorId}}
+Content-Type: application/json
+
+{
+  "nationality": "Colombiano"
+}
+
+### Eliminar autor (204, o 409 si tiene libros)
+DELETE {{baseUrl}}/authors/{{authorId}}
+
+### ------------------------- LIBROS -------------------------
+
+### Crear libro (201)
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "Cien años de soledad",
+  "isbn": "978-0307474728",
+  "authorId": "{{authorId}}",
+  "year": 1967
+}
+
+### Crear libro con autor inexistente (404)
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "Libro fantasma",
+  "isbn": "000-0000000000",
+  "authorId": "aaaaaaaaaaaaaaaaaaaaaaaa"
+}
+
+### Crear libro con ISBN repetido (409)
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "Copia",
+  "isbn": "978-0307474728",
+  "authorId": "{{authorId}}"
+}
+
+### Listar libros (200)
+GET {{baseUrl}}/books
+
+### Filtrar libros disponibles (extra)
+GET {{baseUrl}}/books?available=true
+
+### Consultar libro
+GET {{baseUrl}}/books/{{bookId}}
+
+### Actualizar libro
+PUT {{baseUrl}}/books/{{bookId}}
+Content-Type: application/json
+
+{
+  "year": 1967,
+  "title": "Cien años de soledad (edición conmemorativa)"
+}
+
+### Eliminar libro (204, o 409 si está prestado)
+DELETE {{baseUrl}}/books/{{bookId}}
+
+### ------------------------- PRÉSTAMOS -------------------------
+
+### Registrar préstamo (201) -> el libro pasa a available: false
+POST {{baseUrl}}/loans
+Content-Type: application/json
+
+{
+  "bookId": "{{bookId}}",
+  "userName": "Juan Daniel Rodriguez",
+  "loanDate": "2026-12-01"
+}
+
+### Prestar otra vez el mismo libro (409: no disponible)
+POST {{baseUrl}}/loans
+Content-Type: application/json
+
+{
+  "bookId": "{{bookId}}",
+  "userName": "Otra persona",
+  "loanDate": "2026-12-02"
+}
+
+### Listar préstamos
+GET {{baseUrl}}/loans
+
+### Préstamos activos (extra)
+GET {{baseUrl}}/loans/active
+
+### Filtro equivalente
+GET {{baseUrl}}/loans?returned=false
+
+### Consultar préstamo
+GET {{baseUrl}}/loans/{{loanId}}
+
+### Devolver el libro (200) -> returnDate se asigna y el libro vuelve a available: true
+PUT {{baseUrl}}/loans/{{loanId}}
+Content-Type: application/json
+
+{
+  "returned": true
+}
+
+### Eliminar préstamo (204)
+DELETE {{baseUrl}}/loans/{{loanId}}
