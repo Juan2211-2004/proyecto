@@ -1,3 +1,4 @@
+import path from "path";
 import express from "express";
 import cors from "cors";
 import compression from "compression";
@@ -22,6 +23,9 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/api/v1", v1Routes);
+
+// Frontend (HTML, CSS y JS) servido desde la carpeta /public en la raíz del proyecto
+app.use(express.static(path.join(__dirname, "..", "public")));
 
 // Manejo de rutas no encontradas y errores (siempre al final)
 app.use(notFound);

@@ -4,12 +4,16 @@ API REST para gestionar una biblioteca: **autores**, **libros** y **préstamos**
 Hecha con **Node.js + Express + TypeScript + MongoDB**, con arquitectura por capas
 (`routes → controller → service → repository`).
 
-- **API en producción:** `https://<tu-servicio>.onrender.com/api/v1`
-- **Frontend:** `https://<tu-front>.onrender.com`
+- **Aplicación (frontend):** https://proyecto-1-uopt.onrender.com
+- **API en producción:** https://proyecto-1-uopt.onrender.com/api/v1
+
+El frontend (HTML, CSS y JavaScript) está en `public/` y lo sirve la misma
+aplicación de Express, así que front y API viven en un solo servicio y una sola URL.
 
 ## Estructura
 
 ```
+public/                      # Frontend: index.html, app.js, styles.css
 src/
 ├── api/v1/index.ts          # Registro de rutas: /authors, /books, /loans
 ├── app.ts                   # Express + middlewares (cors, helmet, compression, morgan)

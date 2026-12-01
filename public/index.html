@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>📚 Biblioteca</h1>
+      <p class="app__subtitle">Autores, libros y préstamos · conectado a la API REST</p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" data-tab="books" role="tab">Libros</button>
+      <button class="tab" data-tab="authors" role="tab">Autores</button>
+      <button class="tab" data-tab="loans" role="tab">Préstamos</button>
+    </nav>
+
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+    <!-- ================= LIBROS ================= -->
+    <section id="tab-books" class="panel">
+      <form id="book-form" class="card form">
+        <h2>Nuevo libro</h2>
+        <input id="book-title" placeholder="Título *" maxlength="150" required />
+        <div class="form__grid">
+          <input id="book-isbn" placeholder="ISBN *" maxlength="20" required />
+          <input id="book-year" type="number" placeholder="Año" step="1" />
+        </div>
+        <select id="book-author" required>
+          <option value="">Selecciona el autor *</option>
+        </select>
+        <button type="submit" class="btn btn--primary">Agregar libro</button>
+      </form>
+
+      <div class="list-header">
+        <h2>Catálogo <span id="books-count" class="count-badge">0</span></h2>
+        <select id="books-filter" class="select--small" aria-label="Filtrar libros">
+          <option value="">Todos</option>
+          <option value="true">Disponibles</option>
+          <option value="false">Prestados</option>
+        </select>
+      </div>
+      <ul id="books-list" class="list"></ul>
+      <p id="books-empty" class="empty" hidden>No hay libros todavía.</p>
+    </section>
+
+    <!-- ================= AUTORES ================= -->
+    <section id="tab-authors" class="panel" hidden>
+      <form id="author-form" class="card form">
+        <h2>Nuevo autor</h2>
+        <input id="author-name" placeholder="Nombre *" maxlength="120" required />
+        <div class="form__grid">
+          <input id="author-nationality" placeholder="Nacionalidad *" maxlength="60" required />
+          <input id="author-birthyear" type="number" placeholder="Año de nacimiento" min="1" step="1" />
+        </div>
+        <button type="submit" class="btn btn--primary">Agregar autor</button>
+      </form>
+
+      <div class="list-header">
+        <h2>Autores <span id="authors-count" class="count-badge">0</span></h2>
+      </div>
+      <ul id="authors-list" class="list"></ul>
+      <p id="authors-empty" class="empty" hidden>No hay autores todavía. Empieza por aquí.</p>
+    </section>
+
+    <!-- ================= PRÉSTAMOS ================= -->
+    <section id="tab-loans" class="panel" hidden>
+      <form id="loan-form" class="card form">
+        <h2>Registrar préstamo</h2>
+        <select id="loan-book" required>
+          <option value="">Selecciona un libro disponible *</option>
+        </select>
+        <div class="form__grid">
+          <input id="loan-user" placeholder="Nombre del usuario *" maxlength="120" required />
+          <input id="loan-date" type="date" required />
+        </div>
+        <button type="submit" class="btn btn--primary">Prestar libro</button>
+      </form>
+
+      <div class="list-header">
+        <h2>Activos <span id="loans-active-count" class="count-badge">0</span></h2>
+      </div>
+      <ul id="loans-active-list" class="list"></ul>
+
+      <div class="list-header">
+        <h2>Devueltos <span id="loans-returned-count" class="count-badge count-badge--muted">0</span></h2>
+      </div>
+      <ul id="loans-returned-list" class="list"></ul>
+      <p id="loans-empty" class="empty" hidden>No hay préstamos registrados.</p>
+    </section>
+  </main>
+
+  <!-- Modal genérico de edición -->
+  <div id="edit-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__content" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+      <h3 id="edit-title">Editar</h3>
+      <form id="edit-form" class="form">
+        <div id="edit-fields"></div>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" data-close-modal>Cancelar</button>
+          <button type="submit" class="btn btn--primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
